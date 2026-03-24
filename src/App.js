@@ -1,23 +1,21 @@
-import logo from './logo.svg';
+
 import './App.css';
+import MainProduct from './components/products/MainProduct';
+import MainUser from './components/users/MainUser';
+import React from 'react';
+import Product from './components/products/Product';
+import { ProductContext } from './context/ProductContext';
+import { UserContext } from './context/UseContext';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <UserContext.Provider value ='John Doe'>
+        <ProductContext.Provider value='Hello World'>
+          <MainUser/>
+          <MainProduct/>
+        </ProductContext.Provider>
+      </UserContext.Provider>
     </div>
   );
 }
